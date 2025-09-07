@@ -1,9 +1,9 @@
-import { View, Text } from 'react-native';
+import { View, Text } from "react-native";
 
 export default function ComScreen() {
   return (
     <View>
-    <Text>Com Screen</Text>
+      <Text>Com Screen</Text>
     </View>
-  )
+  );
 }
