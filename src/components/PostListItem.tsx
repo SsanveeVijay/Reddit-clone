@@ -12,6 +12,8 @@ export default function PostListItem({
   post,
   isDetailedPost,
 }: PostListItemProps) {
+  const shouldShowImage = isDetailedPost || post.image;
+  const shouldShowDescription = isDetailedPost || !post.image;
   return (
     <Link href={`/post/${post.id}`}>
       <View style={styles.post}>
@@ -49,16 +51,47 @@ export default function PostListItem({
           </Pressable>
         </View>
 
+        {/* CONTENT 
+        <Text style={styles.title}>{post.title}</Text>
+
+        {isDetailedPost ? (
+          <>
+            {shouldShowImage && post.image && (
+              <Image
+                source={{ uri: post.image }}
+                style={{ width: "100%", aspectRatio: 4 / 3, borderRadius: 15 }}
+              />
+            )}
+            {post.description && <Text>{post.description}</Text>}
+          </>
+        ) : (
+          <>
+            {post.image ? (
+              <Image
+                source={{ uri: post.image }}
+                style={{ width: "100%", aspectRatio: 4 / 3, borderRadius: 15 }}
+              />
+            ) : (
+              post.description && (
+                <Text numberOfLines={4}>{post.description}</Text>
+              )
+            )}
+          </>
+        )}
+          */}
         {/* CONTENT */}
         <Text style={styles.title}>{post.title}</Text>
-        {post.image && (
+        {shouldShowImage && post.image && (
           <Image
             source={{ uri: post.image }}
             style={{ width: "100%", aspectRatio: 4 / 3, borderRadius: 15 }}
           />
         )}
-        {!post.image && post.description && (
-          <Text numberOfLines={isDetailedPost? undefined: 4}> {post.description}</Text>
+        {shouldShowDescription && post.description && (
+          <Text numberOfLines={isDetailedPost ? undefined : 4}>
+            {" "}
+            {post.description}
+          </Text>
         )}
 
         {/* FOOTER */}
